@@ -33,24 +33,48 @@ const pageConfig = theme.pages.about!;
       <!-- Bio -->
       <div class="ff-box stack" style="margin-bottom: var(--sp-8);">
         <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim);">
-          I&rsquo;m a Technical Business Analyst at SUNY Farmingdale, where I build dashboards,
-          automate reporting pipelines, and help leadership make faster decisions with data.
-          I hold an M.S. in Business Analytics &amp; AI from NYU Stern and a B.S. in Computer Science
-          from Auburn University.
+          I&rsquo;m a Data Analyst &amp; Programmer in Institutional Research &amp; Effectiveness at
+          <a href="https://www.oldwestbury.edu/" target="_blank" rel="noopener">SUNY Old Westbury</a>.
+          My work sits at the intersection of data, technology, and higher education. I build Power BI
+          dashboards, semantic models, and data pipelines that help academic and administrative leaders
+          make better decisions about institutional planning, student success, and accreditation.
         </p>
         <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim);">
-          Before data, I spent over a decade as a professional wedding photographer, ran a boutique
-          production company, and managed hotel operations at Marriott. That range taught me to
-          communicate across domains, read a room, and think about systems from the user&rsquo;s perspective.
+          I&rsquo;m particularly interested in how artificial intelligence changes the way we work,
+          learn, and solve problems. I use AI-assisted development in my day-to-day work, exploring how
+          tools like Claude Code and OpenAI Codex can improve productivity without compromising data
+          quality, governance, or human judgment. I hold an M.S. in Business Analytics &amp; AI from
+          NYU Stern and a B.S. in Computer Science from Auburn University.
         </p>
         <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim);">
-          Off the clock, I review sci-fi and fantasy books on YouTube, co-host a data podcast
-          (Everyday Data with PnZ), and track every film I watch on Letterboxd. I&rsquo;m drawn to stories
-          with scale and atmosphere &mdash; Dune, Malazan, Lord of the Rings &mdash; the kind of worldbuilding
-          that rewards patience and attention. That same instinct shapes how I approach analytics:
-          look at the whole system, find the signal, tell the story clearly.
+          My path into analytics wasn&rsquo;t a straight line. Before higher education, I worked in
+          software development, consulting, and program management, spent more than a decade running
+          a wedding photography and videography business, and managed hotel operations at Marriott.
+          Those experiences taught me to look beyond the technology, understand the people using it,
+          and communicate complex ideas clearly.
         </p>
       </div>
+
+      <!-- Creative interests -->
+      <section class="resume-section">
+        <h2>Beyond Data: Books &amp; Film</h2>
+        <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim); margin-bottom: var(--sp-4);">
+          I&rsquo;ve always been drawn to stories that invite us to see the world differently.
+          In books, that often means epic fantasy, science fiction, and immersive worldbuilding:
+          Dune, Malazan, The Lord of the Rings, and the many worlds still waiting on my reading list.
+          In film, I gravitate toward East Asian cinema, science fiction, arthouse, and stories
+          where atmosphere and visual storytelling are as important as the plot.
+        </p>
+        <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim); margin-bottom: var(--sp-4);">
+          I share book reviews and reading recaps on YouTube, keep track of my reading on Goodreads,
+          and log my films on Letterboxd. I also co-host <em>Everyday Data with Patricia and Zac</em>,
+          where we explore data, AI, and the relationship between technology and everyday life.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3);">
+          <a href="/books-and-films/" class="ath-cta ath-cta--primary">Explore Books &amp; Films</a>
+          <a href="/transmissions/" class="ath-cta ath-cta--secondary">Watch &amp; Listen</a>
+        </div>
+      </section>
 
       <!-- Why this site -->
       <div style="margin-bottom: var(--sp-8);">
@@ -58,12 +82,17 @@ const pageConfig = theme.pages.about!;
           Why This Site
         </h2>
         <p style="font-size: 15px; line-height: 1.8; color: var(--ff-text-dim); text-align: center;">
-          This site exists because I don&rsquo;t think professional and personal have to live in separate boxes.
-          The same curiosity that drives my analytics work drives my reading list and film diary.
-          If you&rsquo;re here from LinkedIn, welcome &mdash; check the Workshop.
-          If you&rsquo;re here for book reviews, welcome &mdash; check the Stacks.
-          Either way, you&rsquo;re seeing the full picture.
+          For me, analytics and storytelling share a common thread: curiosity about how complex
+          systems work and how people make sense of them. Whether I&rsquo;m exploring an institutional
+          dataset, experimenting with AI, reading a sprawling fantasy series, or watching a film,
+          I enjoy looking for patterns, asking better questions, and discovering new perspectives.
+          This site is a place for those interests to coexist &mdash; part professional portfolio,
+          part reading and film journal, and an ongoing record of what I&rsquo;m learning.
         </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-4);">
+          <a href="/work/" class="ath-cta ath-cta--secondary">Professional Work</a>
+          <a href="/resume/" class="ath-cta ath-cta--secondary">Full Resume</a>
+        </div>
       </div>
 
       <!-- Fun facts -->
@@ -75,8 +104,8 @@ const pageConfig = theme.pages.about!;
           <ul class="fun-facts" style="list-style: none; padding: 0;">
             {resumeData.funFacts.map((fact) => (
               <li style="padding: var(--sp-2) 0; color: var(--ff-text-dim); font-size: 15px; text-align: center;">
-                {fact.link ? (
-                  <a href={fact.link} target="_blank" rel="noopener" style="color: var(--cin-sage);">
+                {fact.url ? (
+                  <a href={fact.url} target="_blank" rel="noopener" style="color: var(--cin-sage);">
                     {fact.text}
                   </a>
                 ) : (
