@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchGoodreadsBooks, fetchLetterboxdFilms, ratingToStars } from '../utils/rss';
+
+const [currentlyReading, recentlyRead, recentFilms] = await Promise.all([
+  fetchGoodreadsBooks('43383319', 'currently-reading', 3),
+  fetchGoodreadsBooks('43383319', 'read', 3),
+  fetchLetterboxdFilms('zarrsadus', 3),
+]);
+
+const shelves = [
+  { title: 'Currently Reading', books: currentlyReading },
+  { title: 'Recently Read', books: recentlyRead },
+];
+
+function extractPoster(html: string): string {
+  return html.match(/src="([^"]+)"/)?.[1] ?? '';
+}
+
+function formatWatchedDate(date: string): string {
+  if (!date) return '';
+  const parsed = new Date(date + (/^\d{4}-\d{2}-\d{2}$/.test(date) ? 'T12:00:00Z' : ''));
+  return Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout title="Zachary Long | Books & Films" location="Books & Films"
+  description="Stories worth getting lost in: current reads, recently finished books, and recent films from Goodreads and Letterboxd.">
+  <main class="page-content container media-hub">
+    <header class="page-header">
+      <h1>Books &amp; Films</h1>
+      <p class="page-header-sub">Stories worth getting lost in.</p>
+      <p class="hub-intro">From the page to the screen &mdash; worlds, ideas, and stories that stay with me.</p>
+      <div class="hub-actions">
+        <a href="/books/" class="ath-cta ath-cta--primary">Explore Books</a>
+        <a href="/films/" class="ath-cta ath-cta--secondary">Explore Films</a>
+      </div>
+    </header>
+
+    <section class="resume-section" aria-labelledby="stacks-title">
+      <div class="hub-section-heading">
+        <h2 id="stacks-title">The Stacks</h2>
+        <a href="/books/" class="cin-more-link">Explore Books &rarr;</a>
+      </div>
+      <p class="hub-section-intro">Epic fantasy, science fiction, and the worlds worth returning to.</p>
+      {shelves.map(({ title, books }) => (
+        <div class="hub-shelf">
+          <h3>{title}</h3>
+          {books.length ? (
+            <div class="hub-grid">
+              {books.map(book => (
+                <article class="feed-card">
+                  <a href={book.link} target="_blank" rel="noopener noreferrer">
+                    {book.imageUrl ? (
+                      <img class="feed-card-img hub-cover" src={book.imageUrl} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                    ) : (
+                      <div class="hub-cover hub-placeholder" aria-hidden="true">Book</div>
+                    )}
+                    <div class="feed-card-body">
+                      <div class="feed-card-title">{book.title}</div>
+                      {book.author && <div class="feed-card-meta">{book.author}</div>}
+                      {book.rating > 0 && <div class="feed-card-rating">{ratingToStars(book.rating)}</div>}
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p class="ff-box hub-empty">No books available here right now. <a href="https://www.goodreads.com/zacharylong" target="_blank" rel="noopener noreferrer">See my Goodreads shelves.</a></p>
+          )}
+        </div>
+      ))}
+      <a href="/books/" class="cin-more-link">View all reading activity &rarr;</a>
+    </section>
+
+    <section class="resume-section" aria-labelledby="screening-title">
+      <div class="hub-section-heading">
+        <h2 id="screening-title">The Screening Room</h2>
+        <a href="/films/" class="cin-more-link">Explore Films &rarr;</a>
+      </div>
+      <p class="hub-section-intro">World cinema, arthouse, science fiction, and everything that moves me.</p>
+      <div class="hub-shelf">
+        <h3>Recently Watched</h3>
+        {recentFilms.length ? (
+          <div class="hub-grid">
+            {recentFilms.map(film => {
+              const poster = extractPoster(film.posterHtml);
+              const watched = formatWatchedDate(film.watchedDate);
+              return (
+                <article class="feed-card">
+                  <a href={film.link} target="_blank" rel="noopener noreferrer">
+                    {poster ? (
+                      <img class="feed-card-img hub-cover" src={poster} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                    ) : (
+                      <div class="hub-cover hub-placeholder" aria-hidden="true">Film</div>
+                    )}
+                    <div class="feed-card-body">
+                      <div class="feed-card-title">{film.title}{film.year && <span class="hub-year"> ({film.year})</span>}</div>
+                      {film.rating > 0 && <div class="feed-card-rating">{ratingToStars(film.rating)}</div>}
+                      {watched && <div class="feed-card-date">Watched {watched}</div>}
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="ff-box hub-empty">No recent films available right now. <a href="https://letterboxd.com/zarrsadus/diary/" target="_blank" rel="noopener noreferrer">See my Letterboxd diary.</a></p>
+        )}
+      </div>
+      <a href="/films/" class="cin-more-link">View full film diary &rarr;</a>
+    </section>
+
+    <footer class="hub-source">
+      Reading activity from <a href="https://www.goodreads.com/zacharylong" target="_blank" rel="noopener noreferrer">Goodreads</a>
+      &nbsp;&bull;&nbsp;
+      Viewing activity from <a href="https://letterboxd.com/zarrsadus/diary/" target="_blank" rel="noopener noreferrer">Letterboxd</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .hub-intro { max-width: 560px; margin: var(--sp-4) auto; color: var(--ff-text-dim); line-height: 1.7; }
+  .hub-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .hub-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-2); border-bottom: 1px solid var(--ff-border-mid); padding-bottom: var(--sp-3); }
+  .hub-section-heading h2 { margin: 0; padding: 0; border: 0; }
+  .hub-section-heading .cin-more-link { margin: 0; }
+  .hub-section-intro { color: var(--ff-text-dim); margin-top: var(--sp-3); line-height: 1.6; }
+  .hub-shelf { margin-top: var(--sp-6); }
+  .hub-shelf h3 { color: var(--ff-text-dim); font-size: 15px; margin-bottom: var(--sp-3); }
+  .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .hub-grid .feed-card { min-width: 0; }
+  .hub-grid .feed-card-title { overflow-wrap: anywhere; }
+  .hub-grid .hub-cover { display: block; width: 100%; height: clamp(130px, 30vw, 245px); object-fit: contain; background: var(--ff-box-bottom); }
+  .hub-grid .hub-placeholder { display: grid; place-items: center; color: var(--ff-text-dim); }
+  .hub-year { color: var(--ff-text-grey); }
+  .hub-empty { color: var(--ff-text-dim); }
+  .hub-source { text-align: center; color: var(--ff-text-dim); font-size: 13px; line-height: 1.7; margin: var(--sp-8) 0; }
+  @media (min-width: 600px) { .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

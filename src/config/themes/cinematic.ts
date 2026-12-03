@@ -20,7 +20,7 @@ export const config: ThemeConfig = {
     tagline: 'I build clarity with data\u2009\u2014\u2009and spend the rest of my time exploring books, films, and epic story worlds.',
     positioningStatement: 'Technical Business Analyst in higher education. NYU Stern M.S. in Analytics & AI. I build clarity with data by day and explore story worlds by night.',
     ctaPrimary: { label: 'Professional Work', href: '/work' },
-    ctaSecondary: { label: 'Books & Films', href: '/books' },
+    ctaSecondary: { label: 'Books & Films', href: '/books-and-films/' },
     ctaTertiary: { label: 'Resume', href: '/resume' },
     portalCards: [
       {
