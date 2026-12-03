@@ -7,11 +7,9 @@ const pageConfig = theme.pages.transmissions ?? theme.pages.creations;
 
 const PODCAST_PLAYLIST_ID = 'PL-n0gsdniluxVKhlBj1exGLkbgS3ChXBT';
 const BOOK_REVIEW_CHANNEL = 'UCtTpv51SwEz7hGc11H9kbLA';
-const FILM_REVIEW_CHANNEL = 'UChJ39K5hJI7ARTTeB-KGOWQ';
 
 const podcastEpisodes = await fetchYouTubePlaylist(PODCAST_PLAYLIST_ID, 6);
 const bookReviewVideos = await fetchYouTubeVideos(BOOK_REVIEW_CHANNEL, 6);
-const filmReviewVideos = await fetchYouTubeVideos(FILM_REVIEW_CHANNEL, 6);
 
 function formatDate(dateStr: string): string {
   try {
@@ -116,46 +114,6 @@ function truncateDesc(desc: string, maxLen: number = 200): string {
       <div style="text-align: center; margin-top: var(--sp-4);">
         <a href="https://www.youtube.com/channel/UCtTpv51SwEz7hGc11H9kbLA" target="_blank" rel="noopener" class="cin-more-link">
           Watch all book reviews on YouTube &rarr;
-        </a>
-      </div>
-    </section>
-
-    <!-- Film Reviews Section -->
-    <section class="resume-section">
-      <h2>Zac On Films | Everything Film Club</h2>
-      <p style="color: var(--ff-text-dim); margin-bottom: var(--sp-4);">
-        Movie reviews, discussions, and deep dives into world cinema.
-      </p>
-      {filmReviewVideos.length > 0 ? (
-        <div class="feed-grid">
-          {filmReviewVideos.map((video) => (
-            <div class="feed-card">
-              <a href={video.link} target="_blank" rel="noopener">
-                <img
-                  src={video.thumbnailUrl}
-                  alt={video.title}
-                  class="feed-card-img"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                />
-                <div class="feed-card-body">
-                  <div class="feed-card-title">{video.title}</div>
-                  {video.publishedDate && (
-                    <div class="feed-card-date">{formatDate(video.publishedDate)}</div>
-                  )}
-                </div>
-              </a>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div class="feed-empty">
-          <div class="ff-box"><p>Loading reviews...</p></div>
-        </div>
-      )}
-      <div style="text-align: center; margin-top: var(--sp-4);">
-        <a href="https://www.youtube.com/channel/UChJ39K5hJI7ARTTeB-KGOWQ" target="_blank" rel="noopener" class="cin-more-link">
-          Watch all film reviews on YouTube &rarr;
         </a>
       </div>
     </section>
