@@ -1,6 +1,6 @@
 {
   "name": "Zachary Long",
-  "title": "Technical Business Analyst",
+  "title": "Data Analyst & Programmer",
   "tagline": "I help institutions make faster, better decisions with analytics that leaders actually use.",
   "email": "zwl216@stern.nyu.edu",
   "location": "Long Island, New York",
@@ -33,16 +33,41 @@
   ],
   "experience": [
     {
-      "title": "Technical Business Analyst",
+      "title": "Data Analyst & Programmer",
+      "company": "State University of New York at Old Westbury",
+      "url": "https://www.oldwestbury.edu/",
+      "dates": "June 2026 - Present",
+      "highlights": [
+        "Build Power BI dashboards, semantic models, and SQL data pipelines that translate complex higher education data into actionable KPIs and self-service analytics for executive and academic decision-making.",
+        "Leverage AI-assisted development tools, including Claude Code and OpenAI Codex, to accelerate development, documentation, and quality assurance while maintaining rigorous data governance and validation standards.",
+        "Contribute to institutional data standards and accreditation reporting through the Middle States Commission on Higher Education (MSCHE) accreditation work group.",
+        "Serve as a data liaison between academic and administrative stakeholders, translating complex strategic questions into analytical requirements and decision-ready insights.",
+        "Support data-informed institutional planning, assessment, accreditation, and student success initiatives.",
+        "Modernize institutional reporting through automation, metadata standardization, and cross-functional adoption of self-service analytics."
+      ]
+    },
+    {
+      "title": "Data Analyst",
       "company": "SUNY Farmingdale State College",
       "url": "https://www.farmingdale.edu/",
-      "dates": "January 2024 - Present",
+      "dates": "January 2024 - June 2026",
       "highlights": [
-        "Design, build, and maintain institutional research dashboards in Power BI (enrollment, retention, major migration, faculty teaching history) using data from Ellucian Banner (Oracle/PL-SQL).",
-        "Partner with senior leaders (Provost, Deans, Chairs) to translate strategic questions into data-informed analyses.",
-        "Lead the transition from Tableau to Power BI, reducing ad hoc data requests by 50% and improving timeliness of executive decision making.",
-        "Develop automated reporting pipelines with Power BI and Power Automate, improving data integrity and reproducibility.",
-        "Presenter for the SUNY Power BI User Group on best practices."
+        "Designed, built, and maintained institutional Power BI dashboards for enrollment, retention, major migration, faculty teaching history, assessment, and strategic planning using Ellucian Banner, Oracle/PL-SQL, and institutional datasets.",
+        "Led the migration from Tableau to Power BI, leveraging existing Microsoft licenses to eliminate recurring subscription costs, reduce ad hoc reporting requests by approximately 50%, and improve executive decision-making.",
+        "Architected reusable semantic models, DAX measures, reporting logic, and documentation to standardize institutional metrics across planning, accreditation, program review, and student success reporting.",
+        "Partnered with the Provost, Deans, Chairs, and administrative leaders to translate strategic questions into dashboards, analytical briefs, and insights supporting policy decisions and resource allocation.",
+        "Automated reporting workflows with Power BI and Power Automate, improving data integrity, reproducibility, and reporting turnaround times.",
+        "Streamlined annual assessment reporting by unifying data collection, dashboarding, and reporting processes across academic and administrative units.",
+        "Delivered dashboard training, data literacy support, and technical guidance to faculty and staff; presented Power BI best practices to the SUNY Power BI User Group."
+      ]
+    },
+    {
+      "title": "Co-Lead, AAPI Affinity Group",
+      "company": "SUNY Farmingdale State College",
+      "url": "https://www.farmingdale.edu/",
+      "dates": "May 2025 - June 2026",
+      "highlights": [
+        "Co-led the AAPI Affinity Group, designing and facilitating initiatives that promoted equity, inclusion, and belonging among students, faculty, and staff in alignment with institutional strategic priorities."
       ]
     },
     {
@@ -140,11 +165,41 @@
     }
   ],
   "skills": {
-    "Analytics & BI": ["Power BI", "DAX", "Star Schemas", "Tableau", "Power Automate"],
-    "Programming": ["Python", "SQL", "R", "C#", ".NET", "Java", "JavaScript"],
-    "Data & Cloud": ["Oracle/PL-SQL", "GCP BigQuery", "AWS", "Azure SQL", "PySpark"],
-    "AI & ML": ["Machine Learning", "Generative AI", "Predictive Analytics", "NLP"],
-    "Business": ["Project Management", "Stakeholder Communication", "Data-Driven Decision Making", "DEI Strategy"]
+    "Analytics & BI": [
+      "Power BI",
+      "DAX",
+      "Star Schemas",
+      "Tableau",
+      "Power Automate"
+    ],
+    "Programming": [
+      "Python",
+      "SQL",
+      "R",
+      "C#",
+      ".NET",
+      "Java",
+      "JavaScript"
+    ],
+    "Data & Cloud": [
+      "Oracle/PL-SQL",
+      "GCP BigQuery",
+      "AWS",
+      "Azure SQL",
+      "PySpark"
+    ],
+    "AI & ML": [
+      "Machine Learning",
+      "Generative AI",
+      "Predictive Analytics",
+      "NLP"
+    ],
+    "Business": [
+      "Project Management",
+      "Stakeholder Communication",
+      "Data-Driven Decision Making",
+      "DEI Strategy"
+    ]
   },
   "funFacts": [
     {
