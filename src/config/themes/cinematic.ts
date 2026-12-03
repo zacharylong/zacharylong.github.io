@@ -50,7 +50,7 @@ export const config: ThemeConfig = {
     ],
     loreLogicHeading: 'Lore + Logic',
     loreLogicHtml: `<p>I think in systems and care about the humans inside them. By day, I help institutions make faster, better decisions with analytics that leaders actually use. After hours, I\u2019m drawn to books and films with scale, atmosphere, and strong worldbuilding\u2009\u2014\u2009Dune, Malazan, Lord of the Rings\u2009\u2014\u2009the kind of stories that build entire civilizations and ask what it means to live in them.</p><p>This site exists because I don\u2019t think professional and personal have to live in separate boxes. The same curiosity that drives my analytics work drives my reading list and film diary. If you\u2019re here from LinkedIn, welcome\u2009\u2014\u2009check the Workshop. If you\u2019re here for book reviews, welcome\u2009\u2014\u2009check the Stacks. Either way, you\u2019re seeing the full picture.</p>`,
-    credibilityLine: 'NYU Stern \u2022 SUNY Farmingdale \u2022 Analytics & AI',
+    credibilityLine: 'NYU Stern \u2022 SUNY Old Westbury \u2022 Analytics & AI',
     introHtml: `<p class="intro-text">
       Off the clock, I&rsquo;m a sci-fi/fantasy book reviewer
       obsessed with worldbuilding, a film critic with
