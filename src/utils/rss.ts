@@ -1,5 +1,5 @@
 /**
- * RSS feed utilities for Goodreads, Letterboxd, and YouTube integration.
+ * Goodreads shelf widget and RSS utilities for Letterboxd and YouTube.
  * Feeds are fetched at build time for zero client-side API calls.
  */
 
@@ -105,28 +105,86 @@ function extractReviewText(html: string): string {
   return decodeEntities(raw).replace(/\s+/g, ' ').trim();
 }
 
+/** Decode a quoted JavaScript string as data, never execute widget code. */
+function decodeWidgetString(value: string): string {
+  return value.replace(/\\(?:u([0-9a-f]{4})|x([0-9a-f]{2})|(\r\n|[\s\S]))/gi,
+    (_match, unicode, hex, escaped) => {
+      if (unicode || hex) return String.fromCharCode(parseInt(unicode || hex, 16));
+      const escapes: Record<string, string> = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', '\n': '', '\r': '', '\r\n': '' };
+      return escapes[escaped] ?? escaped;
+    });
+}
+
+function widgetEntities(value: string): string {
+  return decodeEntities(value).replace(/&#(x[0-9a-f]+|\d+);/gi, (match, code) => {
+    const n = code[0].toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : Number(code);
+    return n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : match;
+  });
+}
+
+function widgetAttr(tag: string, name: string): string {
+  const match = new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27)', 'i').exec(tag);
+  return match ? widgetEntities(match[1] ?? match[2]) : '';
+}
+
+/** Parse the public Goodreads grid widget, which wraps HTML in a JS string. */
+function parseGoodreadsWidget(source: string, limit: number): BookItem[] {
+  const wrapper = /\bwidget_code\s*=\s*('(?:\\[\s\S]|[^'\\])*'|"(?:\\[\s\S]|[^"\\])*")/.exec(source);
+  if (!wrapper) throw new Error('Goodreads widget payload not found');
+  const html = decodeWidgetString(wrapper[1].slice(1, -1));
+  const blocks = html.split(/<div\b[^>]*\bclass\s*=\s*["'][^"']*\bgr_grid_book_container\b[^"']*["'][^>]*>/i);
+  const books: BookItem[] = [];
+  const seen = new Set<string>();
+  for (const block of blocks.slice(1)) {
+    const anchor = /<a\b[^>]*>/i.exec(block)?.[0] ?? '';
+    const img = /<img\b[^>]*>/i.exec(block)?.[0] ?? '';
+    const title = widgetAttr(anchor, 'title') || widgetAttr(img, 'alt');
+    const imageUrl = widgetAttr(img, 'src');
+    const href = widgetAttr(anchor, 'href');
+    if (!title || !href) continue;
+    let link: URL;
+    try { link = new URL(href, 'https://www.goodreads.com'); } catch { continue; }
+    if (link.protocol !== 'https:' || !['www.goodreads.com', 'goodreads.com'].includes(link.hostname)) continue;
+    if (!/^\/(?:review|book)\/show\//.test(link.pathname)) continue;
+    const key = link.pathname;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const cover = /^https:\/\/[^/]+\//i.test(imageUrl) ? imageUrl : '';
+    books.push({ title, author: '', link: link.origin + link.pathname, imageUrl: cover, rating: 0, readAt: '' });
+    if (books.length >= limit) break;
+  }
+  return books;
+}
+
 export async function fetchGoodreadsBooks(
   userId: string,
   shelf: string = 'read',
   limit: number = 20
 ): Promise<BookItem[]> {
-  try {
-    const res = await fetch(
-      `https://www.goodreads.com/review/list_rss/${userId}?shelf=${shelf}&per_page=${limit}`
-    );
-    if (!res.ok) return [];
-    const xml = await res.text();
-    return extractItems(xml).map((item) => ({
-      title: decodeEntities(extractTag(item, 'title')),
-      author: decodeEntities(extractTag(item, 'author_name')),
-      link: extractTag(item, 'link'),
-      imageUrl: extractTag(item, 'book_large_image_url') || extractTag(item, 'book_image_url'),
-      rating: parseInt(extractTag(item, 'user_rating')) || 0,
-      readAt: extractTag(item, 'user_read_at'),
-    })).slice(0, limit);
-  } catch {
-    return [];
+  const url = new URL('https://www.goodreads.com/review/grid_widget/' + encodeURIComponent(userId));
+  url.search = new URLSearchParams({
+    shelf, num_books: String(limit), cover_size: 'medium',
+    sort: shelf === 'read' ? 'date_read' : 'date_added',
+    order: 'd', hide_link: 'true', hide_title: 'true',
+    widget_id: '1764782400',
+  }).toString();
+
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: 'application/javascript, text/javascript, */*' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.status !== 200) throw new Error('HTTP ' + res.status);
+      const books = parseGoodreadsWidget(await res.text(), limit);
+      if (shelf === 'read' && books.length === 0) throw new Error('No book entries parsed');
+      console.info('[Goodreads widget] ' + shelf + ': ' + books.length + ' books');
+      return books;
+    } catch (error) {
+      console.warn('[Goodreads widget] ' + shelf + ' attempt ' + attempt + ': ' + String(error));
+    }
   }
+  return [];
 }
 
 export async function fetchLetterboxdFilms(
