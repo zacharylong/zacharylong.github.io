@@ -8,13 +8,11 @@ import resumeData from '../data/resume.json';
 const GOODREADS_ID = '43383319';
 const PODCAST_PLAYLIST_ID = 'PL-n0gsdniluxVKhlBj1exGLkbgS3ChXBT';
 const BOOK_REVIEW_CHANNEL = 'UCtTpv51SwEz7hGc11H9kbLA';
-const FILM_REVIEW_CHANNEL = 'UChJ39K5hJI7ARTTeB-KGOWQ';
 
 const currentlyReading = await fetchGoodreadsBooks(GOODREADS_ID, 'currently-reading', 3);
 const recentFilms = await fetchLetterboxdFilms('zarrsadus', 3);
 const podcastEpisodes = await fetchYouTubePlaylist(PODCAST_PLAYLIST_ID, 3);
 const bookReviewVideos = await fetchYouTubeVideos(BOOK_REVIEW_CHANNEL, 3);
-const filmReviewVideos = await fetchYouTubeVideos(FILM_REVIEW_CHANNEL, 3);
 
 function extractPoster(html: string): string {
   const match = html.match(/src="([^"]+)"/);
@@ -39,7 +37,6 @@ const nowReading = currentlyReading[0];
 const latestFilm = recentFilms[0];
 const latestPodcast = podcastEpisodes[0];
 const latestBookReview = bookReviewVideos[0];
-const latestFilmReview = filmReviewVideos[0];
 
 const { landing } = theme;
 ---
@@ -181,72 +178,58 @@ const { landing } = theme;
     )}
 
     <!-- ===== ZONE E: Featured Work ===== -->
-    <section class="ath-featured ath-reveal">
-      <div class="ath-featured-heading">Latest</div>
-      <div class="ath-featured-grid">
+    {(latestPodcast || latestBookReview) && (
+      <section class="ath-featured ath-reveal">
+        <div class="ath-featured-heading">Latest</div>
+        <div class="ath-featured-grid">
 
-        {/* Large card: Latest podcast episode */}
-        {latestPodcast && (
-          <div class="ath-featured-card ath-featured-card--large">
-            <a href={latestPodcast.link} target="_blank" rel="noopener">
-              <img
-                src={latestPodcast.thumbnailUrl}
-                alt={latestPodcast.title}
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="ath-featured-card-body">
-                <span class="ath-featured-card-type">Podcast</span>
-                <div class="ath-featured-card-title">{latestPodcast.title}</div>
-                {latestPodcast.publishedDate && (
-                  <span class="ath-featured-card-meta">{formatDate(latestPodcast.publishedDate)}</span>
-                )}
-              </div>
-            </a>
-          </div>
-        )}
+          {latestPodcast && (
+            <div class="ath-featured-card">
+              <a href={latestPodcast.link} target="_blank" rel="noopener">
+                <img
+                  src={latestPodcast.thumbnailUrl}
+                  alt={latestPodcast.title}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  width="480"
+                  height="270"
+                />
+                <div class="ath-featured-card-body">
+                  <span class="ath-featured-card-type">Podcast</span>
+                  <div class="ath-featured-card-title">{latestPodcast.title}</div>
+                  {latestPodcast.publishedDate && (
+                    <span class="ath-featured-card-meta">{formatDate(latestPodcast.publishedDate)}</span>
+                  )}
+                </div>
+              </a>
+            </div>
+          )}
 
-        {/* Small cards row */}
-        <div class="ath-featured-small-row">
-          {/* Book review */}
           {latestBookReview && (
-            <div class="ath-featured-card ath-featured-card--small">
+            <div class="ath-featured-card">
               <a href={latestBookReview.link} target="_blank" rel="noopener">
                 <img
                   src={latestBookReview.thumbnailUrl}
                   alt={latestBookReview.title}
                   loading="lazy"
                   referrerpolicy="no-referrer"
+                  width="480"
+                  height="270"
                 />
                 <div class="ath-featured-card-body">
                   <span class="ath-featured-card-type">Book Review</span>
                   <div class="ath-featured-card-title">{latestBookReview.title}</div>
+                  {latestBookReview.publishedDate && (
+                    <span class="ath-featured-card-meta">{formatDate(latestBookReview.publishedDate)}</span>
+                  )}
                 </div>
               </a>
             </div>
           )}
 
-          {/* Film review */}
-          {latestFilmReview && (
-            <div class="ath-featured-card ath-featured-card--small">
-              <a href={latestFilmReview.link} target="_blank" rel="noopener">
-                <img
-                  src={latestFilmReview.thumbnailUrl}
-                  alt={latestFilmReview.title}
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                />
-                <div class="ath-featured-card-body">
-                  <span class="ath-featured-card-type">Film Review</span>
-                  <div class="ath-featured-card-title">{latestFilmReview.title}</div>
-                </div>
-              </a>
-            </div>
-          )}
         </div>
-
-      </div>
-    </section>
+      </section>
+    )}
 
     <!-- ===== ZONE F: Footer ===== -->
     <footer class="ath-footer">
