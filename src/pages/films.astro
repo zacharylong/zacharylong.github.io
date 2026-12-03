@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { theme } from '../config/theme';
 import { fetchLetterboxdFilms, ratingToStars } from '../utils/rss';
+import { fetchFavoriteFilms } from '../utils/letterboxd-favorites';
 
 const pageConfig = theme.pages.films ?? theme.pages.theater;
 
 const recentFilms = await fetchLetterboxdFilms('zarrsadus', 18);
+const favorites = await fetchFavoriteFilms('zarrsadus', recentFilms);
 
 function extractPoster(html: string): string {
   const match = html.match(/src="([^"]+)"/);
@@ -22,16 +24,53 @@ function extractPoster(html: string): string {
     </header>
 
     <!-- Taste statement -->
-    <section style="max-width: 640px; margin: 0 auto var(--sp-8);">
-      <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim); text-align: center;">
-        I watch widely &mdash; East Asian cinema, arthouse, sci-fi, horror, the occasional blockbuster that earns it.
-        I care about atmosphere, composition, and directors who trust their audience. Villeneuve, Park Chan-wook,
-        Wong Kar-wai, Kurosawa. Everything gets logged on Letterboxd.
+    <section style="max-width: 700px; margin: 0 auto var(--sp-8);">
+      <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim); margin-bottom: var(--sp-3);">
+        Hong Kong cinema and &rsquo;90s cyberpunk have probably had the biggest influence on my taste in movies.
+        My Letterboxd top four reflect that pretty well.
+      </p>
+      <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim); margin-bottom: var(--sp-3);">
+        Johnnie To is my favorite director, and I&rsquo;m a big fan of his collaborations with Wai Ka-Fai
+        and the films of Milkyway Image. I enjoy revisiting the golden age of Hong Kong cinema,
+        particularly the films of Stephen Chow and Wong Jing. Outside of Hong Kong cinema, I&rsquo;m a fan
+        of Denis Villeneuve, and lately I&rsquo;ve been getting into Bi Gan, especially
+        <em>Resurrection</em> and <em>Long Day&rsquo;s Journey Into Night</em>.
+      </p>
+      <p style="font-size: 16px; line-height: 1.8; color: var(--ff-text-dim);">
+        I watch a bit of everything and keep track of it all on Letterboxd.
+      </p>
+    </section>
+
+    <section class="resume-section" aria-labelledby="favorites-heading">
+      <h2 id="favorites-heading">My Letterboxd Top Four</h2>
+      <div class="favorites-grid">
+        {favorites.films.map(film => (
+          <article class="feed-card">
+            <a href={`https://letterboxd.com/film/${film.slug}/`} target="_blank" rel="noopener noreferrer">
+              {film.poster ? (
+                <img src={film.poster} alt="" class="favorite-poster" loading="lazy" referrerpolicy="no-referrer" />
+              ) : (
+                <div class="favorite-poster favorite-placeholder" aria-hidden="true">{film.title}</div>
+              )}
+              <div class="feed-card-body">
+                <div class="feed-card-title">{film.title}</div>
+                {film.year && <div class="feed-card-date">{film.year}</div>}
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="favorites-note">
+        {!favorites.fromProfile && 'Showing my last manually confirmed favorites. '}
+        <a href="https://letterboxd.com/zarrsadus/" target="_blank" rel="noopener noreferrer">View my Letterboxd profile</a>
+        &nbsp;&bull;&nbsp;
+        <a href="https://letterboxd.com/zarrsadus/list/johnnie-to-ranked-milkyway-image/" target="_blank" rel="noopener noreferrer">Johnnie To &amp; Milkyway Image ranking</a>
       </p>
     </section>
 
     {recentFilms.length > 0 ? (
-      <section>
+      <section class="resume-section">
+        <h2>Recently Watched</h2>
         <div class="feed-grid">
           {recentFilms.map((film) => {
             const poster = extractPoster(film.posterHtml);
@@ -77,7 +116,7 @@ function extractPoster(html: string): string {
     ) : (
       <div class="feed-empty">
         <div class="ff-box">
-          <p>The curtain hasn't risen yet...</p>
+          <p>Recent diary entries are temporarily unavailable.</p>
           <p style="margin-top: var(--sp-3);">
             Visit my <a href="https://letterboxd.com/zarrsadus/diary/" target="_blank" rel="noopener">Letterboxd diary</a> to see what I'm watching.
           </p>
@@ -99,3 +138,12 @@ function extractPoster(html: string): string {
 
   </main>
 </BaseLayout>
+
+<style>
+  .favorites-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+  .favorites-grid .feed-card { min-width: 0; }
+  .favorite-poster { width: 100%; aspect-ratio: 2 / 3; display: block; object-fit: contain; background: var(--ff-box-bottom); }
+  .favorite-placeholder { display: grid; place-items: center; padding: var(--sp-3); text-align: center; color: var(--ff-text-dim); }
+  .favorites-note { margin-top: var(--sp-4); font-size: 13px; color: var(--ff-text-dim); line-height: 1.6; }
+  @media (min-width: 650px) { .favorites-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

@@ -74,7 +74,7 @@ export const config: ThemeConfig = {
     theater: {
       location: 'The Screening Room',
       title: 'Films',
-      headerSub: 'World cinema, arthouse, blockbusters, and everything that moves me.',
+      headerSub: 'Hong Kong cinema, science fiction, and my Letterboxd diary.',
     },
     creations: {
       location: 'Transmissions',
@@ -90,7 +90,7 @@ export const config: ThemeConfig = {
     films: {
       location: 'The Screening Room',
       title: 'Films',
-      headerSub: 'World cinema, arthouse, blockbusters, and everything that moves me.',
+      headerSub: 'Hong Kong cinema, science fiction, and my Letterboxd diary.',
     },
     videos: {
       location: 'Transmissions',
