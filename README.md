@@ -32,11 +32,20 @@ This site is built with:
 To run the site locally:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Astro will start a local development server and show the local URL in the terminal.
+
+The homepage opens in Analyst view. Choose Storyteller for the fantasy artwork, videos and interactive bookshelf. Share a direct link with `/?view=storyteller`. Both views use the same projects and interior pages.
+
+## Updating the portfolio
+
+* Edit the featured case studies in `src/data/projects.ts`. The homepage, Work page and project routes use this list.
+* Keep `src/data/snapshots.ts` fictional. Its sample headcounts drive the chart and daily table. The public site has no connection to campus systems.
+* Change the featured podcast and BookTube videos in `src/data/videos.ts`. The Watch & Listen page uses these selections when YouTube feeds are unavailable.
+* Edit the six book notes in `src/components/Bookshelf.astro`. The shelf opens directly at `/?view=storyteller#shelf`.
 
 ## Build
 
@@ -72,7 +81,7 @@ npm run preview
 
 ## Deployment
 
-The site is deployed as a GitHub Pages site for the `zacharylong.github.io` repository and is configured for the custom domain:
+The GitHub Pages workflow in `.github/workflows/deploy.yml` builds and publishes `dist/` on pushes to `master`, daily at 13:00 UTC and on manual runs. The daily build refreshes external feeds. Keep the domain in `public/CNAME` and the site URL in `astro.config.mjs` aligned with the production address.
 
 ```text
 https://zacharylong.com

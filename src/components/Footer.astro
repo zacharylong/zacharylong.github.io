@@ -1,0 +1,25 @@
+---
+import profile from '../data/resume.json';
+import Icon from './Icon.astro';
+---
+<footer class="end">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Get in touch</h2>
+      <div class="contact-links">
+        <a href={'mailto:' + profile.email}><Icon name="mail"/> Email</a>
+        <a href={profile.links.linkedin}>LinkedIn <Icon name="external" size={14}/></a>
+        <a href={profile.links.github}>GitHub <Icon name="external" size={14}/></a>
+      </div>
+    </div>
+    <div class="end-row">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <nav aria-label="More from Zachary">
+        <a href="/books-and-films/">Books & Films</a>
+        <a href="/now/">Now</a>
+        <a href="/about/">About</a>
+        <a href="/resume/">Résumé</a>
+      </nav>
+    </div>
+  </div>
+</footer>

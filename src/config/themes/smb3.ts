@@ -45,7 +45,7 @@ export const config: ThemeConfig = {
     resume: {
       location: 'Desert Land',
       title: 'Resume',
-      headerSub: 'Technical Business Analyst &bull; Long Island, NY',
+      headerSub: 'Data Analyst &amp; Programmer &bull; Long Island, NY',
     },
     library: {
       location: 'Water Land',

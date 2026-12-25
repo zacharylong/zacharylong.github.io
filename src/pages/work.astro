@@ -1,194 +1,138 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { theme } from '../config/theme';
 import resumeData from '../data/resume.json';
-import { fetchYouTubePlaylist } from '../utils/rss';
+import Projects from '../components/Projects.astro';
 
-const pageConfig = theme.pages.work!;
 const currentRole = resumeData.experience[0];
-
-// Fetch a few podcast episodes for thought leadership
-const PODCAST_PLAYLIST_ID = 'PL-n0gsdniluxVKhlBj1exGLkbgS3ChXBT';
-const podcastEpisodes = await fetchYouTubePlaylist(PODCAST_PLAYLIST_ID, 3);
-
-function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString('en-US', {
-      month: 'short', day: 'numeric', year: 'numeric',
-    });
-  } catch { return ''; }
-}
 ---
 
-<BaseLayout title="Zachary Long | Work" location={pageConfig.location}>
-  <main class="page-content container">
-
-    <header class="page-header">
-      <h1>{pageConfig.title}</h1>
-      <p class="page-header-sub" set:html={pageConfig.headerSub} />
+<BaseLayout title="Zachary Long | Analytics and AI projects"
+  description="Explore my daily enrollment dashboard and my system for documenting analytical decisions, reusable SQL and tests.">
+  <main class="portfolio">
+    <header class="wrap work-heading">
+      <div class="eyebrow">{currentRole.title} · SUNY Old Westbury</div>
+      <h1>Analytics &amp; applied AI</h1>
+      <p>I build Power BI dashboards and the pipelines behind them. Here’s how I preserve a daily record of enrollment and put what I learn on one project to work on the next.</p>
     </header>
-
-    <!-- Positioning -->
-    <section class="resume-section" style="max-width: 640px; margin: 0 auto var(--sp-10);">
-      <p style="font-size: 18px; line-height: 1.8; color: var(--ff-text-dim); text-align: center;">
-        {resumeData.tagline}
-      </p>
-    </section>
-
-    <!-- Current Role -->
-    <section class="resume-section">
-      <h2>Current Role</h2>
-      <div class="ff-box">
-        <div class="exp-entry">
-          <div class="exp-header">
-            <div class="exp-title">{currentRole.title}</div>
-            <div class="exp-company">
-              {currentRole.url ? (
-                <a href={currentRole.url} target="_blank" rel="noopener">{currentRole.company}</a>
-              ) : (
-                currentRole.company
-              )}
-            </div>
-            <div class="exp-dates">{currentRole.dates}</div>
+    <Projects />
+    <div class="container">
+      <section class="resume-section">
+        <h2>Teaching &amp; speaking</h2>
+        <div class="ff-box stack">
+          <p>At AIRPO, I shared how I build Power BI reports with Codex and Claude Code. I also taught a three-part series on AI for staff and faculty through the AI2EI Staff Fellows Program.</p>
+          <p>I continue those conversations with my NYU Stern classmate Patricia on <a href="/transmissions/">Everyday Data with Patricia and Zac</a>.</p>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>More projects</h2>
+        <div class="case-study-grid">
+          <div class="ff-box case-study-card migration">
+            <div class="case-study-label">Farmingdale State College</div>
+            <h3>From Tableau to Power BI</h3>
+            <p>I led the migration to Power BI and built self-service dashboards for enrollment, retention and faculty reporting. Campus teams could explore the data directly, cutting ad hoc reporting requests by about 50%.</p>
+            <div class="case-study-tags"><span>Power BI</span><span>DAX</span><span>Oracle SQL</span></div>
           </div>
+          <div class="ff-box case-study-card">
+            <div class="case-study-label">NYU Stern Capstone</div>
+            <h3>
+              Digital Marketing Analytics: MMM &amp; MTA
+            </h3>
+            <p style="font-size: 16px; line-height: 1.7; color: var(--ff-text-dim);">
+              Capstone project applying Marketing Mix Modeling and Multi-Touch Attribution to map the path to purchase.
+              Combined statistical modeling with real-world campaign data to quantify channel effectiveness
+              and optimize marketing spend allocation.
+            </p>
+            <div class="case-study-tags">
+              <span>Python</span><span>Machine Learning</span><span>MMM</span><span>MTA</span>
+            </div>
+          </div>
+
+          <div class="ff-box case-study-card">
+            <div class="case-study-label">Software Engineering</div>
+            <h3>
+              Database Migration Tool
+            </h3>
+            <p style="font-size: 16px; line-height: 1.7; color: var(--ff-text-dim);">
+              Developed and deployed a C# migration tool to move content from Sitefinity CMS to Azure SQL,
+              serving multiple client stakeholders across 3 high-value IT projects with 95% client satisfaction.
+            </p>
+            <div class="case-study-tags">
+              <span>C#</span><span>.NET</span><span>Azure SQL</span><span>Sitefinity</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Current role -->
+      <section class="resume-section">
+        <h2>Current role</h2>
+        <div class="ff-box">
+          <h3>{currentRole.title}</h3>
+          <a href={currentRole.url}>{currentRole.company}</a>
+          <div class="exp-dates">{currentRole.dates}</div>
           <ul class="exp-highlights">
-            {currentRole.highlights.map((h) => (
-              <li>{h}</li>
-            ))}
+            {currentRole.highlights.map(h => <li>{h}</li>)}
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- Case Studies -->
-    <section class="resume-section">
-      <h2>Selected Work</h2>
-      <div class="case-study-grid">
-
-        <div class="ff-box case-study-card">
-          <div class="case-study-label">Institutional Analytics</div>
-          <h3 style="font-family: var(--cin-heading); font-size: 16px; color: var(--ff-text); margin-bottom: var(--sp-2);">
-            Tableau &rarr; Power BI Migration
-          </h3>
-          <p style="font-size: 14px; line-height: 1.7; color: var(--ff-text-dim);">
-            Led the transition from Tableau to Power BI across SUNY Farmingdale&rsquo;s institutional research office.
-            Built enrollment, retention, and faculty dashboards on Ellucian Banner (Oracle/PL-SQL), reducing
-            ad hoc data requests by 50% and improving timeliness of executive decision-making.
-          </p>
-          <div class="case-study-tags">
-            <span>Power BI</span><span>DAX</span><span>Oracle/PL-SQL</span><span>Power Automate</span>
-          </div>
-        </div>
-
-        <div class="ff-box case-study-card">
-          <div class="case-study-label">NYU Stern Capstone</div>
-          <h3 style="font-family: var(--cin-heading); font-size: 16px; color: var(--ff-text); margin-bottom: var(--sp-2);">
-            Digital Marketing Analytics: MMM &amp; MTA
-          </h3>
-          <p style="font-size: 14px; line-height: 1.7; color: var(--ff-text-dim);">
-            Capstone project applying Marketing Mix Modeling and Multi-Touch Attribution to map the path to purchase.
-            Combined statistical modeling with real-world campaign data to quantify channel effectiveness
-            and optimize marketing spend allocation.
-          </p>
-          <div class="case-study-tags">
-            <span>Python</span><span>Machine Learning</span><span>MMM</span><span>MTA</span>
-          </div>
-        </div>
-
-        <div class="ff-box case-study-card">
-          <div class="case-study-label">Software Engineering</div>
-          <h3 style="font-family: var(--cin-heading); font-size: 16px; color: var(--ff-text); margin-bottom: var(--sp-2);">
-            Database Migration Tool
-          </h3>
-          <p style="font-size: 14px; line-height: 1.7; color: var(--ff-text-dim);">
-            Developed and deployed a C# migration tool to move content from Sitefinity CMS to Azure SQL,
-            serving multiple client stakeholders across 3 high-value IT projects with 95% client satisfaction.
-          </p>
-          <div class="case-study-tags">
-            <span>C#</span><span>.NET</span><span>Azure SQL</span><span>Sitefinity</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Thought Leadership: Podcast (moved up) -->
-    {podcastEpisodes.length > 0 && (
+      </section>
+      <!-- Education -->
       <section class="resume-section">
-        <h2>Thought Leadership</h2>
-        <p style="color: var(--ff-text-dim); margin-bottom: var(--sp-4);">
-          Everyday Data with PnZ &mdash; conversations about data analytics, AI, and the future of work.
-        </p>
-        <div class="feed-grid">
-          {podcastEpisodes.map((video) => (
-            <div class="feed-card">
-              <a href={video.link} target="_blank" rel="noopener">
-                <img
-                  src={video.thumbnailUrl}
-                  alt={video.title}
-                  class="feed-card-img"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                />
-                <div class="feed-card-body">
-                  <div class="feed-card-title">{video.title}</div>
-                  {video.publishedDate && (
-                    <div class="feed-card-date">{formatDate(video.publishedDate)}</div>
-                  )}
-                </div>
-              </a>
+        <h2>Education</h2>
+        <div class="ff-box">
+          {resumeData.education.slice(0, 2).map((edu) => (
+            <div class="edu-entry">
+              <div class="edu-degree">{edu.degree}</div>
+              <div class="edu-school">{edu.school}</div>
+              <div class="edu-year">{edu.year}</div>
+              {edu.details && (
+                <p style="font-size: 13px; color: var(--ff-text-dim); margin-top: var(--sp-2); line-height: 1.6;">
+                  {edu.details}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </section>
-    )}
 
-    <!-- Education -->
-    <section class="resume-section">
-      <h2>Education</h2>
-      <div class="ff-box">
-        {resumeData.education.slice(0, 2).map((edu) => (
-          <div class="edu-entry">
-            <div class="edu-degree">{edu.degree}</div>
-            <div class="edu-school">{edu.school}</div>
-            <div class="edu-year">{edu.year}</div>
-            {edu.details && (
-              <p style="font-size: 13px; color: var(--ff-text-dim); margin-top: var(--sp-2); line-height: 1.6;">
-                {edu.details}
-              </p>
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="resume-section">
-      <h2>Tools & Expertise</h2>
-      <div class="ff-box">
-        <div class="skills-grid">
-          {Object.entries(resumeData.skills).map(([category, skills]) => (
-            <div class="skill-category">
-              <h3>{category}</h3>
-              <div class="skill-tags">
-                {(skills as string[]).map((skill) => (
-                  <span class="skill-tag">{skill}</span>
-                ))}
+      <!-- Skills -->
+      <section class="resume-section">
+        <h2>Tools & Expertise</h2>
+        <div class="ff-box">
+          <div class="skills-grid">
+            {Object.entries(resumeData.skills).map(([category, skills]) => (
+              <div class="skill-category">
+                <h3>{category}</h3>
+                <div class="skill-tags">
+                  {(skills as string[]).map((skill) => (
+                    <span class="skill-tag">{skill}</span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CTAs -->
-    <section style="text-align: center; padding: var(--sp-10) 0;">
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3);">
-        <a href="/resume" class="ath-cta ath-cta--primary">Full Resume</a>
-        <a href={resumeData.links.linkedin} target="_blank" rel="noopener" class="ath-cta ath-cta--secondary">LinkedIn</a>
-        <a href={resumeData.links.github} target="_blank" rel="noopener" class="ath-cta ath-cta--secondary">GitHub</a>
-      </div>
-    </section>
-
+      <!-- CTAs -->
+      <section style="text-align: center; padding: var(--sp-10) 0;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3);">
+          <a href="/resume" class="ath-cta ath-cta--primary">Full Resume</a>
+          <a href={resumeData.links.linkedin} target="_blank" rel="noopener" class="ath-cta ath-cta--secondary">LinkedIn</a>
+          <a href={resumeData.links.github} target="_blank" rel="noopener" class="ath-cta ath-cta--secondary">GitHub</a>
+        </div>
+      </section>
+    </div>
   </main>
 </BaseLayout>
+
+<style>
+  .migration { grid-column:1/-1; }
+  .migration p { color:var(--ff-text-dim); }
+  .work-heading { padding:60px 0 44px; }
+  .work-heading h1 { font-size:clamp(44px,6vw,78px); letter-spacing:-.03em; }
+  .work-heading p { max-width:610px; color:var(--ff-text-dim); font-size:18px; }
+  .portfolio .container { padding:0; width:90%; }
+  .portfolio .resume-section h2 { font-size:32px; }
+  .portfolio .skills-grid h3 { font-size:18px; }
+</style>

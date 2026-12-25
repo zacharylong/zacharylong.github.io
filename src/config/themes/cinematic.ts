@@ -5,8 +5,8 @@ export const config: ThemeConfig = {
 
   meta: {
     description:
-      'Zachary Long — Institutional analytics, AI, and the worlds that stay with us. Books, films, and data storytelling.',
-    themeColor: '#0e0d1a',
+      'Explore Zachary Long’s work in higher education analytics, Power BI and AI-assisted automation, along with his podcast, BookTube reviews and photography.',
+    themeColor: '#100e0c',
   },
 
   nav: {
@@ -16,55 +16,15 @@ export const config: ThemeConfig = {
   landing: {
     heroSprites: [],
     siteTitle: 'Zachary Long',
-    subtitle: 'Systems Thinker &bull; Storyteller',
-    tagline: 'I build clarity with data\u2009\u2014\u2009and spend the rest of my time exploring books, films, and epic story worlds.',
-    positioningStatement: 'Technical Business Analyst in higher education. NYU Stern M.S. in Analytics & AI. I build clarity with data by day and explore story worlds by night.',
-    ctaPrimary: { label: 'Professional Work', href: '/work' },
-    ctaSecondary: { label: 'Books & Films', href: '/books-and-films/' },
-    ctaTertiary: { label: 'Resume', href: '/resume' },
-    portalCards: [
-      {
-        title: 'The Workshop',
-        description: 'Analytics, dashboards, AI, and higher-ed institutional research.',
-        href: '/work',
-        featuredLabel: 'Current role',
-      },
-      {
-        title: 'The Stacks',
-        description: 'Sci-fi, fantasy, and the reading life. Reviews and recommendations.',
-        href: '/books',
-        featuredLabel: 'Now reading',
-      },
-      {
-        title: 'The Screening Room',
-        description: 'Film diary, reviews, and world cinema. From arthouse to blockbuster.',
-        href: '/films',
-        featuredLabel: 'Recently watched',
-      },
-      {
-        title: 'Transmissions',
-        description: 'Data podcast, video essays, book & film reviews on YouTube.',
-        href: '/transmissions',
-        featuredLabel: 'Latest episode',
-      },
-    ],
-    loreLogicHeading: 'Lore + Logic',
-    loreLogicHtml: `<p>I think in systems and care about the humans inside them. By day, I help institutions make faster, better decisions with analytics that leaders actually use. After hours, I\u2019m drawn to books and films with scale, atmosphere, and strong worldbuilding\u2009\u2014\u2009Dune, Malazan, Lord of the Rings\u2009\u2014\u2009the kind of stories that build entire civilizations and ask what it means to live in them.</p><p>This site exists because I don\u2019t think professional and personal have to live in separate boxes. The same curiosity that drives my analytics work drives my reading list and film diary. If you\u2019re here from LinkedIn, welcome\u2009\u2014\u2009check the Workshop. If you\u2019re here for book reviews, welcome\u2009\u2014\u2009check the Stacks. Either way, you\u2019re seeing the full picture.</p>`,
-    credibilityLine: 'NYU Stern \u2022 SUNY Old Westbury \u2022 Analytics & AI',
-    introHtml: `<p class="intro-text">
-      Off the clock, I&rsquo;m a sci-fi/fantasy book reviewer
-      obsessed with worldbuilding, a film critic with
-      a soft spot for East Asian cinema, and a podcast host
-      exploring what AI changes for work, culture, and
-      everyday life.
-    </p>`,
+    subtitle: 'Data analytics · Applied AI',
+    introHtml: '',
   },
 
   pages: {
     resume: {
       location: 'Resume',
       title: 'Resume',
-      headerSub: 'Technical Business Analyst &bull; Long Island, NY',
+      headerSub: 'Data Analyst &amp; Programmer &bull; Long Island, NY',
     },
     library: {
       location: 'The Stacks',
@@ -78,7 +38,7 @@ export const config: ThemeConfig = {
     },
     creations: {
       location: 'Transmissions',
-      title: 'Transmissions',
+      title: 'Watch & Listen',
       headerSub: 'Conversations about data, AI, books, and the stories that shape how we see the world.',
       pageHeading: 'Transmissions',
     },
@@ -94,7 +54,7 @@ export const config: ThemeConfig = {
     },
     videos: {
       location: 'Transmissions',
-      title: 'Transmissions',
+      title: 'Watch & Listen',
       headerSub: 'Conversations about data, AI, books, and the stories that shape how we see the world.',
       pageHeading: 'Transmissions',
     },
@@ -105,7 +65,7 @@ export const config: ThemeConfig = {
     },
     transmissions: {
       location: 'Transmissions',
-      title: 'Transmissions',
+      title: 'Watch & Listen',
       headerSub: 'Conversations about data, AI, books, and the stories that shape how we see the world.',
       pageHeading: 'Transmissions',
     },

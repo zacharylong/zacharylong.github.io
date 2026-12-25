@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import profile from '../data/resume.json';
+const links = [
+  ['/', 'Home'], ['/work/', 'Work'], ['/transmissions/', 'Watch & Listen'], ['/about/', 'About'],
+];
+const current = Astro.url.pathname;
+const active = (href: string) => current === href ? 'page' : href !== '/' && current.startsWith(href) ? 'location' : undefined;
+---
+<header class:list={['mast', { 'mast-home': current === '/' }]}>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/">
+      <img src="/images/zachary-long.jpeg" width="40" height="40" alt="" />
+      {profile.name}
+    </a>
+    <div class="wide-links">
+      {links.map(([href, label]) => <a href={href} aria-current={active(href)}>{label}</a>)}
+    </div>
+    <a class="cv" href="/resume/" aria-current={active('/resume/')}>Résumé <Icon name="external" size={15} /></a>
+    <details>
+      <summary aria-label="Menu"><Icon name="menu" size={22}/></summary>
+      <div class="small-links">
+        {[...links, ['/books/', 'Books'], ['/films/', 'Films'], ['/now/', 'Now']].map(([href, label]) =>
+          <a href={href} aria-current={active(href)}>{label}</a>
+        )}
+      </div>
+    </details>
+  </nav>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mast details');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    for (const type of ['click', 'focusin']) {
+      document.addEventListener(type, (event) => {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      });
+    }
+  }
+</script>

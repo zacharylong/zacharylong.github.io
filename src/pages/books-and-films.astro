@@ -11,7 +11,7 @@ const [currentlyReading, recentlyRead, recentFilms] = await Promise.all([
 const shelves = [
   { title: 'Currently Reading', books: currentlyReading },
   { title: 'Recently Read', books: recentlyRead },
-];
+].filter(shelf => shelf.books.length > 0);
 
 function extractPoster(html: string): string {
   return html.match(/src="([^"]+)"/)?.[1] ?? '';
@@ -45,31 +45,33 @@ function formatWatchedDate(date: string): string {
         <a href="/books/" class="cin-more-link">Explore Books &rarr;</a>
       </div>
       <p class="hub-section-intro">Epic fantasy, science fiction, and the worlds worth returning to.</p>
+      {shelves.length === 0 && (
+        <p class="ff-box hub-empty">
+          <a href="/?view=storyteller#shelf">Explore the books behind the artwork</a> or
+          <a href="https://www.goodreads.com/zacharylong"> visit my Goodreads shelves</a>.
+        </p>
+      )}
       {shelves.map(({ title, books }) => (
         <div class="hub-shelf">
           <h3>{title}</h3>
-          {books.length ? (
-            <div class="hub-grid">
-              {books.map(book => (
-                <article class="feed-card">
-                  <a href={book.link} target="_blank" rel="noopener noreferrer">
-                    {book.imageUrl ? (
-                      <img class="feed-card-img hub-cover" src={book.imageUrl} alt="" loading="lazy" referrerpolicy="no-referrer" />
-                    ) : (
-                      <div class="hub-cover hub-placeholder" aria-hidden="true">Book</div>
-                    )}
-                    <div class="feed-card-body">
-                      <div class="feed-card-title">{book.title}</div>
-                      {book.author && <div class="feed-card-meta">{book.author}</div>}
-                      {book.rating > 0 && <div class="feed-card-rating">{ratingToStars(book.rating)}</div>}
-                    </div>
-                  </a>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p class="ff-box hub-empty">No books available here right now. <a href="https://www.goodreads.com/zacharylong" target="_blank" rel="noopener noreferrer">See my Goodreads shelves.</a></p>
-          )}
+          <div class="hub-grid">
+            {books.map(book => (
+              <article class="feed-card">
+                <a href={book.link} target="_blank" rel="noopener noreferrer">
+                  {book.imageUrl ? (
+                    <img class="feed-card-img hub-cover" src={book.imageUrl} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                  ) : (
+                    <div class="hub-cover hub-placeholder" aria-hidden="true">Book</div>
+                  )}
+                  <div class="feed-card-body">
+                    <div class="feed-card-title">{book.title}</div>
+                    {book.author && <div class="feed-card-meta">{book.author}</div>}
+                    {book.rating > 0 && <div class="feed-card-rating">{ratingToStars(book.rating)}</div>}
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       ))}
       <a href="/books/" class="cin-more-link">View all reading activity &rarr;</a>
@@ -107,7 +109,7 @@ function formatWatchedDate(date: string): string {
             })}
           </div>
         ) : (
-          <p class="ff-box hub-empty">No recent films available right now. <a href="https://letterboxd.com/zarrsadus/diary/" target="_blank" rel="noopener noreferrer">See my Letterboxd diary.</a></p>
+          <p class="ff-box hub-empty"><a href="https://letterboxd.com/zarrsadus/diary/">See what I’ve been watching on Letterboxd &rarr;</a></p>
         )}
       </div>
       <a href="/films/" class="cin-more-link">View full film diary &rarr;</a>

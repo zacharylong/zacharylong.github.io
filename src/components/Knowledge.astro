@@ -1,0 +1,68 @@
+---
+const entries = [
+  {
+    tab:'Project note', title:'Can we compare two registration cycles?',
+    body:'A calendar date can land at different points in two academic terms. For this example, I want to compare headcounts at the same distance from the first day of classes.',
+    detail:'Decision to keep', note:'Use the first day of classes as day zero. Keep the original snapshot date so I can trace each point back to its source.',
+  },
+  {
+    tab:'SQL component', title:'Give each snapshot a relative day',
+    body:'The reusable piece is the date calculation. Each report still needs its own term dates, population and filters.',
+    detail:'Illustrative Oracle SQL', code:`SELECT term_id, snapshot_date,
+       TRUNC(snapshot_date)
+         - TRUNC(first_class_date)
+         AS day_offset,
+       headcount
+FROM daily_snapshots`,
+  },
+  {
+    tab:'Tests', title:'Check the calendar boundaries',
+    body:'I test the smallest possible examples before reusing a calculation. A missing start date needs review. Treating it as zero would silently move the snapshot to opening day.',
+    detail:'Expected results · Fictional dates', note:'Classes start August 26. An August 25 snapshot should return −1, August 26 should return 0 and August 27 should return +1. A missing start date should return NULL.',
+  },
+  {
+    tab:'Reuse', title:'What changes for the next request?',
+    body:'Suppose another team wants to compare applications across years. I can reuse the date arithmetic and the boundary tests. I still need to ask whether the right reference point is the application deadline or the start of classes.',
+    detail:'Update the record', note:'Document the new reference date, why the team chose it and which reports use it. That context stays with the calculation for the next project.',
+  },
+];
+---
+<section class="library" aria-labelledby="library-title">
+  <div class="label">Illustrative project record</div>
+  <h3 id="library-title">Inside my second brain</h3>
+  <p>Follow one reporting question from the first note to a new use for the code.</p>
+  <fieldset>
+    <legend>Explore the record</legend>
+    {entries.map((item,i)=>
+      <label><input type="radio" name="record" value={i} checked={!i}/>{item.tab}</label>
+    )}
+  </fieldset>
+  {entries.map((entry,i)=>
+    <div class="record" data-index={i}>
+      <h4>{entry.title}</h4>
+      <p>{entry.body}</p>
+      <strong>{entry.detail}</strong>
+      {entry.code ? <pre><code>{entry.code}</code></pre> : <p>{entry.note}</p>}
+    </div>
+  )}
+</section>
+<style>
+  fieldset { display:flex; flex-wrap:wrap; gap:8px; min-width:0; margin:20px 0; border:none; }
+  legend { position:absolute; clip-path:inset(50%); }
+  label { position:relative; cursor:pointer; font-weight:600; display:flex; align-items:center; border:1px solid var(--ff-border-mid); border-radius:3px; padding:6px 14px; font-size:14px; min-height:44px; }
+  input { position:absolute; opacity:0; }
+  label:has(:checked) { color:var(--ff-bg-dark); background:var(--tone); }
+  label:hover { border-color:var(--tone); }
+  label:has(:focus-visible) { outline:3px solid #fff; outline-offset:3px; }
+  @supports selector(:has(*)) {
+    .record { display:none; }
+    .library:has([value="0"]:checked) [data-index="0"],
+    .library:has([value="1"]:checked) [data-index="1"],
+    .library:has([value="2"]:checked) [data-index="2"],
+    .library:has([value="3"]:checked) [data-index="3"] { display:block; }
+  }
+  .record { border-top:1px solid var(--ff-border-mid); padding-top:22px; }
+  h4 { font-family:var(--ff-body); font-size:18px; margin-bottom:8px; }
+  strong { color:var(--tone); display:block; margin:20px 0 6px; font-size:14px; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:clamp(12px,2.6vw,15px); color:var(--ff-text); }
+</style>

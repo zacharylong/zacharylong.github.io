@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { theme } from '../config/theme';
+import profile from '../data/resume.json';
 import { fetchGoodreadsBooks, fetchLetterboxdFilms, fetchYouTubePlaylist, ratingToStars } from '../utils/rss';
 
 const pageConfig = theme.pages.now!;
@@ -39,7 +40,7 @@ function formatDate(dateStr: string): string {
         A snapshot of what I&rsquo;m into right now &mdash; the books on my nightstand,
         the films I just watched, and the episodes I&rsquo;m recording. This is a
         <a href="https://nownownow.com/about" target="_blank" rel="noopener" style="color: var(--cin-sage);">now page</a>,
-        updated automatically from live feeds every time the site builds.
+        refreshed from Goodreads, Letterboxd and YouTube when the site builds.
       </p>
     </section>
 
@@ -71,7 +72,7 @@ function formatDate(dateStr: string): string {
           ))}
         </div>
       ) : (
-        <p style="color: var(--ff-text-grey);">Between books at the moment.</p>
+        <a class="text-link" href={profile.links.goodreads}>See what I’m reading on Goodreads &rarr;</a>
       )}
     </section>
 
@@ -108,7 +109,7 @@ function formatDate(dateStr: string): string {
           })}
         </div>
       ) : (
-        <p style="color: var(--ff-text-grey);">Nothing recent.</p>
+        <a class="text-link" href={profile.links.letterboxd}>Open my Letterboxd diary &rarr;</a>
       )}
     </section>
 
@@ -140,7 +141,7 @@ function formatDate(dateStr: string): string {
           ))}
         </div>
       ) : (
-        <p style="color: var(--ff-text-grey);">Nothing new yet.</p>
+        <a class="text-link" href="/transmissions/">Watch Everyday Data and my book reviews &rarr;</a>
       )}
     </section>
 

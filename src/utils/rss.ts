@@ -192,7 +192,9 @@ export async function fetchLetterboxdFilms(
   limit: number = 20
 ): Promise<FilmItem[]> {
   try {
-    const res = await fetch(`https://letterboxd.com/${username}/rss/`);
+    const res = await fetch(`https://letterboxd.com/${username}/rss/`, {
+      signal: AbortSignal.timeout(15000),
+    });
     if (!res.ok) return [];
     const xml = await res.text();
     return extractItems(xml).map((item) => {
@@ -218,7 +220,8 @@ export async function fetchYouTubeVideos(
 ): Promise<VideoItem[]> {
   try {
     const res = await fetch(
-      `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`
+      `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
+      { signal: AbortSignal.timeout(15000) }
     );
     if (!res.ok) return [];
     const xml = await res.text();
@@ -245,7 +248,8 @@ export async function fetchYouTubePlaylist(
 ): Promise<VideoItem[]> {
   try {
     const res = await fetch(
-      `https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`
+      `https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`,
+      { signal: AbortSignal.timeout(15000) }
     );
     if (!res.ok) return [];
     const xml = await res.text();

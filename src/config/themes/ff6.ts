@@ -45,7 +45,7 @@ export const config: ThemeConfig = {
     resume: {
       location: 'Narshe',
       title: 'Resume',
-      headerSub: 'Technical Business Analyst &bull; Long Island, NY',
+      headerSub: 'Data Analyst &amp; Programmer &bull; Long Island, NY',
     },
     library: {
       location: 'Figaro Castle',

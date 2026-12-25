@@ -9,3 +9,6 @@ local/
 Gemfile.lock
 
 # Dependencies
+
+# Source artwork (the optimized version lives in public/images)
+/generated_images/

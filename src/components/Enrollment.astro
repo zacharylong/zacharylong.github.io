@@ -1,0 +1,106 @@
+---
+import { days } from '../data/snapshots';
+const selected = days[12];
+const path = days.map(({x,y})=>x+','+y).join(' ');
+---
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <div class="label">Interactive example · Fictional data</div>
+  <h3 id="dashboard-title">Daily active enrollment</h3>
+  <p>Each dot represents a daily capture. <span class="hint">Select a date to compare it with the day before.</span></p>
+  <dl aria-live="polite" aria-atomic="true">
+    <div><dt>Snapshot</dt><dd id="date">{selected.date}</dd></div>
+    <div><dt>Students</dt><dd id="students">{selected.count}</dd></div>
+    <div><dt>Daily change</dt><dd id="change">{selected.change}</dd></div>
+  </dl>
+  <div class="plot" style={{'--x':selected.x+'%', '--y':selected.y+'%'}}>
+    {[4100,3550,3000].map((tick,i)=><div class="gridline" aria-hidden="true" style={{top:i*50+'%'}}><span>{tick.toLocaleString('en-US')}</span></div>)}
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="area" x2="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".36"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/>
+        </linearGradient>
+      </defs>
+      <polygon points={'0,100 '+path+' 100,100'} fill="url(#area)"/>
+      <polyline points={path} stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
+    </svg>
+    {days.map(d=><span class="point" style={{left:d.x+'%',top:d.y+'%'}}></span>)}
+    <span class="marker"></span>
+    <input aria-label="Enrollment snapshot date" aria-valuetext={selected.date+', '+selected.count+' students, daily change '+selected.change}
+      type="range" min="0" max={days.length-1} value="12" step="1" />
+    <div class="axis" aria-hidden="true">{[0,10,20,30].map(i=><span>{days[i].date}</span>)}</div>
+  </div>
+  <div class="controls">
+    <button type="button" data-move="-1">← Previous day</button>
+    <button type="button" data-move="1">Next day →</button>
+  </div>
+  <details>
+    <summary>View all daily snapshots</summary>
+    <table>
+      <thead><tr><th>Date</th><th>Students</th><th>Daily change</th></tr></thead>
+      <tbody>{days.map(day=><tr><th scope="row">{day.date}</th><td>{day.count}</td><td>{day.change}</td></tr>)}</tbody>
+    </table>
+  </details>
+</section>
+<script>
+  const board = document.querySelector<HTMLElement>('.dashboard');
+  if (board) {
+    const plot = board.querySelector<HTMLElement>('.plot')!;
+    const range = plot.querySelector('input')!;
+    const buttons = board.querySelectorAll<HTMLButtonElement>('button');
+    const rows = board.querySelectorAll('tbody tr');
+    const dots = plot.querySelectorAll<HTMLElement>('.point');
+    const fields = board.querySelectorAll('dd');
+    function showDay() {
+      const i = range.valueAsNumber;
+      const values = Array.from(rows[i].cells, cell=>cell.textContent);
+      fields.forEach((field,n)=>field.textContent = values[n]);
+      range.setAttribute('aria-valuetext', values[0]+', '+values[1]+' students, daily change '+values[2]);
+      plot.style.setProperty('--x',dots[i].style.left);
+      plot.style.setProperty('--y',dots[i].style.top);
+      buttons[0].disabled = i === 0;
+      buttons[1].disabled = i === rows.length-1;
+    }
+    board.classList.add('ready');
+    range.addEventListener('input',showDay);
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      range.valueAsNumber += Number(button.dataset.move);
+      showDay();
+    }));
+    showDay();
+  }
+</script>
+<style>
+  .dashboard { font-variant-numeric:tabular-nums; }
+  dl { display:flex; gap:6%; flex-wrap:wrap; margin:24px 0; }
+  dt { font-size:14px; }
+  dd { font-size:clamp(20px,3vw,28px); color:var(--ff-text); }
+  dl div:last-child dd { color:var(--tone); }
+  .plot { position:relative; height:180px; margin:32px 6px 52px 52px; color:var(--tone); }
+  svg,.gridline,input { position:absolute; width:100%; }
+  svg { height:100%; }
+  .gridline { border-top:1px solid #ffffff29; }
+  .gridline span { position:absolute; right:calc(100% + 12px); transform:translateY(-50%); }
+  .gridline span,.axis { font-size:13px; color:var(--ff-text-grey); }
+  .axis { position:absolute; top:calc(100% + 6px); width:100%; display:flex; justify-content:space-between; }
+  .marker,.point { border-radius:50%; position:absolute; transform:translate(-50%,-50%); width:5px; height:5px; background:currentColor; }
+  .marker { top:var(--y); left:var(--x); width:13px; height:13px; border:2px solid #fff; box-shadow:0 0 0 6px #d4964540; }
+  .plot::after { content:''; position:absolute; left:var(--x); height:100%; border-left:1px dashed #ffffff70; pointer-events:none; }
+  input,.controls,.hint { display:none; }
+  .ready .hint { display:inline; }
+  .ready input { display:block; appearance:none; margin:0; opacity:0; cursor:crosshair; inset:0; height:100%; touch-action:pan-y; width:calc(100% + 16px); left:-8px; }
+  .plot:focus-within { outline:2px solid white; outline-offset:7px; }
+  .ready .controls { display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; }
+  button { background:transparent; color:var(--ff-text); border:1px solid var(--ff-border-hi); padding:0 12px; min-height:44px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { color:var(--tone); }
+  button:disabled { opacity:.5; cursor:default; }
+  details { margin-top:18px; }
+  summary { cursor:pointer; font-size:15px; color:var(--tone); }
+  table { font-size:14px; width:100%; text-align:right; }
+  th:first-child { text-align:left; }
+  @media(max-width:500px) {
+    dl { gap:12px; justify-content:space-between; }
+    dt,.axis,.gridline span { font-size:12px; }
+    button { padding:0 8px; font-size:13px; }
+    .plot { margin-left:42px; height:148px; }
+  }
+</style>

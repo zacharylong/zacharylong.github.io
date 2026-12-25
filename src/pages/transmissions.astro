@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { podcast, review } from '../data/videos';
 import { theme } from '../config/theme';
 import { fetchYouTubeVideos, fetchYouTubePlaylist } from '../utils/rss';
 
@@ -25,7 +26,7 @@ function truncateDesc(desc: string, maxLen: number = 200): string {
 }
 ---
 
-<BaseLayout title="Zachary Long | Transmissions" location={pageConfig.location}>
+<BaseLayout title="Zachary Long | Watch & Listen" location={pageConfig.location}>
   <main class="page-content container">
 
     <header class="page-header">
@@ -67,7 +68,7 @@ function truncateDesc(desc: string, maxLen: number = 200): string {
         </div>
       ) : (
         <div class="feed-empty">
-          <div class="ff-box"><p>Loading episodes...</p></div>
+          <a class="text-link" href={'https://www.youtube.com/watch?v='+podcast.id}>{podcast.link} ↗</a>
         </div>
       )}
       <div style="text-align: center; margin-top: var(--sp-4);">
@@ -108,7 +109,7 @@ function truncateDesc(desc: string, maxLen: number = 200): string {
         </div>
       ) : (
         <div class="feed-empty">
-          <div class="ff-box"><p>Loading reviews...</p></div>
+          <a class="text-link" href={'https://www.youtube.com/watch?v='+review.id}>{review.link} ↗</a>
         </div>
       )}
       <div style="text-align: center; margin-top: var(--sp-4);">
@@ -125,10 +126,10 @@ function truncateDesc(desc: string, maxLen: number = 200): string {
         <p style="color: var(--ff-text-dim);">
           For over a decade, I ran FengLong Photography — a boutique wedding
           photography and videography company specializing in South Asian weddings.
-          3x Fearless Photographers award winner.
+          Fearless Photographers award winner.
         </p>
         <div style="text-align: center;">
-          <a href="http://www.fenglongphoto.com/" target="_blank" rel="noopener" class="cin-more-link">
+          <a href="https://fenglongphoto.com/" target="_blank" rel="noopener" class="cin-more-link">
             Visit FengLongPhoto.com &rarr;
           </a>
         </div>

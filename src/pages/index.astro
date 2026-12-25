@@ -1,292 +1,135 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/resume.json';
+import Projects from '../components/Projects.astro';
+import Icon from '../components/Icon.astro';
+import VideoArt from '../components/VideoArt.astro';
+import Bookshelf from '../components/Bookshelf.astro';
 import { theme } from '../config/theme';
-import { fetchGoodreadsBooks, fetchLetterboxdFilms, fetchYouTubeVideos, fetchYouTubePlaylist, ratingToStars } from '../utils/rss';
-import resumeData from '../data/resume.json';
-
-// Fetch data at build time
-const GOODREADS_ID = '43383319';
-const PODCAST_PLAYLIST_ID = 'PL-n0gsdniluxVKhlBj1exGLkbgS3ChXBT';
-const BOOK_REVIEW_CHANNEL = 'UCtTpv51SwEz7hGc11H9kbLA';
-
-const currentlyReading = await fetchGoodreadsBooks(GOODREADS_ID, 'currently-reading', 3);
-const recentFilms = await fetchLetterboxdFilms('zarrsadus', 3);
-const podcastEpisodes = await fetchYouTubePlaylist(PODCAST_PLAYLIST_ID, 3);
-const bookReviewVideos = await fetchYouTubeVideos(BOOK_REVIEW_CHANNEL, 3);
-
-function extractPoster(html: string): string {
-  const match = html.match(/src="([^"]+)"/);
-  return match ? match[1] : '';
-}
-
-function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString('en-US', {
-      month: 'short', day: 'numeric', year: 'numeric',
-    });
-  } catch { return ''; }
-}
-
-function truncateTitle(title: string, maxLen: number = 60): string {
-  if (!title || title.length <= maxLen) return title || '';
-  return title.slice(0, maxLen).replace(/\s+\S*$/, '') + '\u2026';
-}
-
-// Live signals for portal cards
-const nowReading = currentlyReading[0];
-const latestFilm = recentFilms[0];
-const latestPodcast = podcastEpisodes[0];
-const latestBookReview = bookReviewVideos[0];
-
-const { landing } = theme;
+import { podcast, review } from '../data/videos';
+const picks = [podcast, review];
 ---
-
-<BaseLayout title="Zachary Long | Data, Books & Films" showNav={false}>
-  <main>
-
-    <!-- ===== ZONE A: Identity Deck ===== -->
-    <section class="ath-identity" aria-label="Introduction">
-      <div class="ath-identity-inner">
-
-        <!-- Left Column -->
-        <div class="ath-identity-left">
-          <h1>{landing.siteTitle}</h1>
-          <div class="ath-subtitle" set:html={landing.subtitle} />
-          <p class="ath-positioning">{landing.positioningStatement}</p>
-          <div class="ath-ctas">
-            {landing.ctaPrimary && (
-              <a href={landing.ctaPrimary.href} class="ath-cta ath-cta--primary">{landing.ctaPrimary.label}</a>
-            )}
-            {landing.ctaSecondary && (
-              <a href={landing.ctaSecondary.href} class="ath-cta ath-cta--secondary">{landing.ctaSecondary.label}</a>
-            )}
-            {landing.ctaTertiary && (
-              <a href={landing.ctaTertiary.href} class="ath-cta ath-cta--tertiary">{landing.ctaTertiary.label} &rarr;</a>
-            )}
+<BaseLayout title="Zachary Long | Higher Education Analytics, Power BI & Applied AI">
+  <main class="portfolio">
+    <section class="intro">
+      <img class="landscape" width="2060" height="763" fetchpriority="high" src="/images/citadel.webp" alt="" />
+      <img class="landscape kingdom" width="2061" height="763" fetchpriority="low" src="/images/vesper.webp" alt="" />
+      <div class="wrap">
+        <fieldset class="perspective" aria-label="Portfolio view" hidden>
+          <label>
+            <input type="radio" name="view" value="analyst" checked autocomplete="off" />
+            <Icon name="chart" size={19} /> Analyst
+          </label>
+          <label>
+            <input type="radio" name="view" value="storyteller" autocomplete="off" />
+            <Icon name="book" size={19} /> Storyteller
+          </label>
+        </fieldset>
+        <div class="bio">
+          <div class="eyebrow">
+            <svg aria-hidden="true" width="50" height="22" viewBox="0 0 50 22" fill="none" stroke="currentColor">
+              <g class="story-only">
+                <path d="M0 11h18L25 2l7 9h18M18 11l7 9 7-9"/>
+                <circle cx="25" cy="11" r="3" fill="currentColor"/>
+              </g>
+              <g class="data-only">
+                <path d="M0 11h50" />
+                <circle cx="25" cy="11" r="10" />
+                <path d="M18 11a7 7 0 1 1 14 0Z" fill="currentColor" />
+              </g>
+            </svg>
+            <span class="data-only">{theme.landing.subtitle}</span>
+            <span class="story-only">BookTube · Podcast · Photography</span>
           </div>
-        </div>
-
-        <!-- Right Column -->
-        <div class="ath-identity-right">
-          <img
-            src="/images/zachary-long.jpeg"
-            alt="Zachary Long — Technical Business Analyst and content creator"
-            class="ath-portrait"
-            width="120"
-            height="120"
-          />
-
-          <div class="ath-console">
-            <div class="ath-console-title">Currently</div>
-            {nowReading && (
-              <div class="ath-console-item">
-                <span class="ath-console-label">Reading</span>
-                <span class="ath-console-value">
-                  <a href={nowReading.link} target="_blank" rel="noopener">{truncateTitle(nowReading.title, 40)}</a>
-                </span>
+          <h1>{profile.name}</h1>
+          <div class="introductions">
+            <div class="professional">
+              <p>I’m a {profile.title} at <strong>SUNY Old Westbury</strong>. I build Power BI dashboards for campus leaders and use AI to help document and test the SQL behind my work.</p>
+              <div class="actions">
+                <a class="button" href="#projects">View projects <Icon name="down" /></a>
+                <a class="button outline" href={profile.links.linkedin}><Icon name="linkedin" size={17}/> LinkedIn</a>
               </div>
-            )}
-            {latestFilm && (
-              <div class="ath-console-item">
-                <span class="ath-console-label">Watched</span>
-                <span class="ath-console-value">
-                  <a href={latestFilm.link} target="_blank" rel="noopener">
-                    {latestFilm.title}{latestFilm.year ? ` (${latestFilm.year})` : ''}
-                  </a>
-                </span>
+            </div>
+            <div class="creative">
+              <p>I’m Zac. I review fantasy and science fiction on <strong>BookTube</strong>, co-host <em>Everyday Data</em> with Patricia and photograph weddings. Give me a book with a map and I’m in.</p>
+              <div class="actions">
+                <a class="button" href="#stories">Watch &amp; listen <Icon name="down" /></a>
+                <a class="button outline" href="#shelf">My bookshelf <Icon name="book" /></a>
               </div>
-            )}
+            </div>
           </div>
-
-          {landing.credibilityLine && (
-            <div class="ath-credibility">{landing.credibilityLine}</div>
-          )}
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== ZONE B: The Four Wings ===== -->
-    {landing.portalCards && (
-      <section class="ath-wings ath-reveal" aria-label="Explore">
-        <div class="ath-wings-grid">
-          {landing.portalCards.map((card) => (
-            <a href={card.href} class="ath-wing-card">
-              <div class="ath-wing-title">{card.title}</div>
-              <div class="ath-wing-desc">{card.description}</div>
-              <span class="ath-wing-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- ===== ZONE C: Live Console Band ===== -->
-    <section class="ath-console-band ath-reveal">
-      <div class="ath-console-band-inner">
-        <div class="ath-console-slot">
-          <span class="ath-console-slot-label">Now Reading</span>
-          {nowReading ? (
-            <span class="ath-console-slot-value">
-              <a href={nowReading.link} target="_blank" rel="noopener">{nowReading.title}</a>
-            </span>
-          ) : (
-            <span class="ath-console-slot-value" style="color: var(--ff-text-grey);">Between books</span>
-          )}
-          {nowReading?.author && <span class="ath-console-slot-meta">{nowReading.author}</span>}
-        </div>
-
-        <div class="ath-console-slot">
-          <span class="ath-console-slot-label">Recently Watched</span>
-          {latestFilm ? (
-            <span class="ath-console-slot-value">
-              <a href={latestFilm.link} target="_blank" rel="noopener">
-                {latestFilm.title}{latestFilm.year ? ` (${latestFilm.year})` : ''}
-              </a>
-            </span>
-          ) : (
-            <span class="ath-console-slot-value" style="color: var(--ff-text-grey);">Nothing recent</span>
-          )}
-          {latestFilm && latestFilm.rating > 0 && (
-            <span class="ath-console-slot-meta">{ratingToStars(latestFilm.rating)}</span>
-          )}
-        </div>
-
-        <div class="ath-console-slot">
-          <span class="ath-console-slot-label">Latest Transmission</span>
-          {latestPodcast ? (
-            <span class="ath-console-slot-value">
-              <a href={latestPodcast.link} target="_blank" rel="noopener">{truncateTitle(latestPodcast.title, 50)}</a>
-            </span>
-          ) : (
-            <span class="ath-console-slot-value" style="color: var(--ff-text-grey);">Coming soon</span>
-          )}
-          {latestPodcast?.publishedDate && (
-            <span class="ath-console-slot-meta">{formatDate(latestPodcast.publishedDate)}</span>
-          )}
         </div>
       </div>
     </section>
 
-    <!-- ===== ZONE D: Lore + Logic ===== -->
-    {landing.loreLogicHtml && (
-      <section class="ath-lore ath-reveal">
-        <h2>{landing.loreLogicHeading || 'Lore + Logic'}</h2>
-        <Fragment set:html={landing.loreLogicHtml} />
-        <div class="ath-lore-divider" aria-hidden="true"></div>
-      </section>
-    )}
+    <Projects home />
 
-    <!-- ===== ZONE E: Featured Work ===== -->
-    {(latestPodcast || latestBookReview) && (
-      <section class="ath-featured ath-reveal">
-        <div class="ath-featured-heading">Latest</div>
-        <div class="ath-featured-grid">
-
-          {latestPodcast && (
-            <div class="ath-featured-card">
-              <a href={latestPodcast.link} target="_blank" rel="noopener">
-                <img
-                  src={latestPodcast.thumbnailUrl}
-                  alt={latestPodcast.title}
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                  width="480"
-                  height="270"
-                />
-                <div class="ath-featured-card-body">
-                  <span class="ath-featured-card-type">Podcast</span>
-                  <div class="ath-featured-card-title">{latestPodcast.title}</div>
-                  {latestPodcast.publishedDate && (
-                    <span class="ath-featured-card-meta">{formatDate(latestPodcast.publishedDate)}</span>
-                  )}
-                </div>
-              </a>
-            </div>
-          )}
-
-          {latestBookReview && (
-            <div class="ath-featured-card">
-              <a href={latestBookReview.link} target="_blank" rel="noopener">
-                <img
-                  src={latestBookReview.thumbnailUrl}
-                  alt={latestBookReview.title}
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                  width="480"
-                  height="270"
-                />
-                <div class="ath-featured-card-body">
-                  <span class="ath-featured-card-type">Book Review</span>
-                  <div class="ath-featured-card-title">{latestBookReview.title}</div>
-                  {latestBookReview.publishedDate && (
-                    <span class="ath-featured-card-meta">{formatDate(latestBookReview.publishedDate)}</span>
-                  )}
-                </div>
-              </a>
-            </div>
-          )}
-
-        </div>
-      </section>
-    )}
-
-    <!-- ===== ZONE F: Footer ===== -->
-    <footer class="ath-footer">
-      <div class="ath-footer-inner">
-
-        <!-- Primary nav -->
-        <nav class="ath-footer-nav" aria-label="Footer navigation">
-          {theme.menu.map((item) => (
-            <a href={item.href}>{item.label}</a>
-          ))}
-        </nav>
-
-        <!-- External links -->
-        <div class="ath-footer-external">
-          {theme.socialItems.items.map((item) => (
-            <a href={item.href} target="_blank" rel="noopener">{item.label}</a>
-          ))}
-        </div>
-
-        <!-- Statement -->
-        <p class="ath-footer-statement">
-          Systems thinker, storyteller, and lifelong learner. This site is where data meets narrative.
-        </p>
-
-        <!-- Copyright -->
-        <p
-          class="ath-footer-copy"
-          title={theme.footer?.easterEggTitle || ''}
-        >
-          &copy; {theme.footer?.copyright || '2026 Zachary Long'}
-        </p>
-
-        <!-- Hidden easter egg -->
-        <span
-          aria-hidden="true"
-          style="font-family: var(--ff-pixel); font-size: 5px; color: var(--ff-border-lo); opacity: 0.12; pointer-events: none; letter-spacing: 2px; margin-top: var(--sp-4);"
-        >ARRAKEEN ARCHIVE // ACCESS GRANTED</span>
-
+    <section id="stories" class="section wrap">
+      <div class="section-head">
+        <h2>Watch &amp; listen</h2>
+        <a class="text-link" href="/transmissions/">All videos <Icon name="arrow" /></a>
       </div>
-    </footer>
-
+      <div class="picks">
+        {picks.map(item => (
+          <a class="pick" href={'https://www.youtube.com/watch?v='+item.id}>
+            <VideoArt podcast={item === podcast} image={item.image} />
+            <span class="label">{item.type}</span>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+            <span class="text-link">{item.link} <Icon name="external" size={16}/></span>
+          </a>
+        ))}
+      </div>
+      <Bookshelf />
+      <div class="photo">
+        <img width="1200" height="800" loading="lazy" src="https://fenglongphoto.com/img/Zachary-Long-r49.jpg" alt="A bride smiles as family and friends apply turmeric during her haldi ceremony."/>
+        <div>
+          <h3>Behind the lens</h3>
+          <p>Photographing weddings taught me to ask where someone’s eye will go first. I still ask that when I design a chart or edit a video.</p>
+          <a class="text-link" href="https://fenglongphoto.com/">Explore FengLong Photography <Icon name="external" size={15} /></a>
+        </div>
+      </div>
+    </section>
   </main>
+  <script>
+    const control = document.querySelector<HTMLFieldSetElement>('.perspective')!;
+    const projects = document.getElementById('projects')!;
+    const stories = document.getElementById('stories')!;
+    const picks = stories.querySelector('.picks')!;
+    const podcast = picks.firstElementChild!;
+    const review = picks.lastElementChild!;
 
-  <!-- Scroll reveal observer -->
-  <script is:inline>
-    (function() {
-      var els = document.querySelectorAll('.ath-reveal');
-      if (!els.length) return;
-      var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      els.forEach(function(el) { observer.observe(el); });
-    })();
+    function setView(creative: boolean) {
+      document.body.classList.toggle('dying-earth', creative);
+      // Keep the keyboard reading order aligned with the visible order.
+      if (creative) {
+        projects.before(stories);
+        picks.prepend(review);
+      } else {
+        projects.after(stories);
+        picks.prepend(podcast);
+      }
+      const view = creative ? 'storyteller' : 'analyst';
+      control.querySelector<HTMLInputElement>(`[value="${view}"]`)!.checked = true;
+    }
+
+    function readView() {
+      const story = new URLSearchParams(location.search).get('view') === 'storyteller';
+      if (story !== document.body.classList.contains('dying-earth')) setView(story);
+    }
+    readView();
+    control.hidden = false;
+    if (location.protocol !== 'file:') window.addEventListener('popstate', readView);
+    control.addEventListener('change', () => {
+      const creative = control.querySelector<HTMLInputElement>(':checked')!.value === 'storyteller';
+      document.body.classList.add('changing-view');
+      setView(creative);
+      if (location.protocol === 'file:') return;
+      const url = new URL(location.href);
+      if (creative) url.searchParams.set('view', 'storyteller');
+      else url.searchParams.delete('view');
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    });
   </script>
 </BaseLayout>
